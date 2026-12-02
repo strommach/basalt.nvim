@@ -1,0 +1,106 @@
+---
+title: Installation
+description: Requirements, installation, first-launch behavior, and health checks for Basalt.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Requirements
+
+- **Neovim 0.12+** — Basalt relies on native `vim.pack`, `vim.lsp.config` / `vim.lsp.enable`, `vim.lsp.completion`, and `'autocomplete'`. Launching on an older version prints an error and aborts setup.
+- **`git`** — required by `vim.pack` to clone and update plugins.
+- **`fzf`** — required by `fzf-lua` (unless you disable the `picker` module).
+- **`rg` (ripgrep)** and **`fd`** — strongly recommended for live grep, `:grep`, and fast file search.
+- **`tree-sitter` CLI** and a **C compiler** (`cc`, `clang`, or `gcc`) — needed to compile Treesitter parsers via `nvim-treesitter`.
+- **Language servers on `$PATH`** — or enable the [`mason` extra](/extras/tools/#mason) to install them inside Neovim.
+
+<Aside type="tip">
+  A Nerd Font is **not** required out of the box. Basalt uses plain Unicode symbols by default (`●`, `▎`, `▾`, `▸`). If you do use a Nerd Font, enable the [`icons` extra](/extras/tools/#icons).
+</Aside>
+
+## Install Basalt
+
+<Steps>
+
+1. **Back up your existing Neovim configuration**
+
+   ```bash
+   mv ~/.config/nvim ~/.config/nvim.bak 2>/dev/null || true
+   ```
+
+   If you also want a completely clean plugin/state directory:
+
+   ```bash
+   mv ~/.local/share/nvim ~/.local/share/nvim.bak 2>/dev/null || true
+   mv ~/.local/state/nvim ~/.local/state/nvim.bak 2>/dev/null || true
+   mv ~/.cache/nvim ~/.cache/nvim.bak 2>/dev/null || true
+   ```
+
+2. **Clone Basalt**
+
+   ```bash
+   git clone https://github.com/strommach/basalt.nvim ~/.config/nvim
+   ```
+
+3. **Launch Neovim**
+
+   ```bash
+   nvim
+   ```
+
+   On first launch, Basalt copies `basalt-lock.json` to `nvim-pack-lock.json` (if no lockfile exists yet) and installs the core plugins automatically at their pinned revisions via `vim.pack.add()`.
+
+4. **Verify your environment**
+
+   Inside Neovim, run:
+
+   ```vim
+   :checkhealth basalt
+   ```
+
+   This checks your Neovim version, external tools (`git`, `fzf`, `rg`, `fd`, `tree-sitter`, C compiler), installed plugins, and whether `lua/user/init.lua` and extras are active.
+
+5. **Create your personal config directory**
+
+   Copy the included starter template so you can customize Basalt without modifying tracked core files:
+
+   ```bash
+   cp -r ~/.config/nvim/user.example ~/.config/nvim/lua/user
+   ```
+
+</Steps>
+
+## Updating Basalt
+
+Because `lua/user/` is gitignored, updating Basalt core is a single command:
+
+```bash
+cd ~/.config/nvim && git pull
+```
+
+To update installed plugins inside Neovim, run:
+
+```vim
+:Basalt update
+```
+
+Or update specific plugins only:
+
+```vim
+:Basalt update fzf-lua oil.nvim
+```
+
+After removing plugins or disabling extras, delete unused plugin directories from disk with:
+
+```vim
+:Basalt clean
+```
+
+## Trying Basalt Without Replacing Your Config
+
+You can test Basalt alongside your existing Neovim setup using `NVIM_APPNAME`:
+
+```bash
+git clone https://github.com/strommach/basalt.nvim ~/.config/nvim-basalt
+NVIM_APPNAME=nvim-basalt nvim
+```

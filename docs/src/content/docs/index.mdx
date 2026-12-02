@@ -1,0 +1,66 @@
+---
+title: Basalt
+description: A lightweight, minimal Neovim 0.12+ distribution built around native features, lazy loading on top of vim.pack, and a hard < 30 ms startup budget.
+template: splash
+hero:
+  tagline: A lightweight, minimal Neovim 0.12+ distribution built around native features, vim.pack lazy loading, and a < 30 ms startup budget.
+  image:
+    file: ../../assets/basalt-logo.svg
+    alt: Basalt hexagonal column logo
+  actions:
+    - text: Get Started
+      link: /getting-started/installation/
+      icon: right-arrow
+    - text: Migrating from LazyVim
+      link: /guides/migrating-from-lazyvim/
+      icon: rocket
+      variant: secondary
+    - text: GitHub
+      link: https://github.com/strommach/basalt.nvim
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## Why Basalt?
+
+<CardGrid stagger>
+	<Card title="Built-ins First" icon="star">
+		Built directly on Neovim 0.12's native `vim.pack`, `vim.lsp.config` / `vim.lsp.enable`, `vim.lsp.completion`, `vim.snippet`, `vim.treesitter`, and `vim.loader`.
+	</Card>
+	<Card title="Zero Eager Plugins" icon="rocket">
+		Only editor options, keymaps, autocmds, and the `basalt` colorscheme run at startup. Every plugin loads on demand via events, filetypes, commands, keymaps, or `require()`.
+	</Card>
+	<Card title="Clean, Conflict-Free Updates" icon="puzzle">
+		Your configuration lives in `lua/user/` (gitignored). Running `git pull` updates Basalt core without ever colliding with your personal setup.
+	</Card>
+	<Card title="Measured < 30 ms Startup" icon="approve-check">
+		Includes `./bench/startup.sh` and `:Basalt profile` to inspect plugin load times and enforce a strict 30 ms startup budget.
+	</Card>
+</CardGrid>
+
+## Core Stack at a Glance
+
+| Feature | Implementation | Loaded On |
+|---|---|---|
+| Plugin management | Built-in `vim.pack` + `basalt.pack` lazy layer | — |
+| Colorscheme | Custom `basalt` dark theme | Startup |
+| LSP | `vim.lsp.config` / `vim.lsp.enable` + `nvim-lspconfig` defs | `BufReadPre` / `BufNewFile` |
+| Completion | Native `vim.lsp.completion` + `'autocomplete'` | `InsertEnter` / `LspAttach` |
+| Treesitter | Native `vim.treesitter` + `nvim-treesitter` (`main` branch) | `FileType` / `:TSInstall` |
+| Fuzzy finder | `fzf-lua` | `<leader>f*`, `<leader><space>`, `:FzfLua`, `vim.ui.select` |
+| File explorer | `oil.nvim` (replaces `netrw`) | `-`, `<leader>e`, `:Oil`, opening a directory |
+
+## Quick Install
+
+```bash
+# Back up any existing Neovim configuration
+mv ~/.config/nvim ~/.config/nvim.bak 2>/dev/null || true
+
+# Clone Basalt and launch Neovim
+git clone https://github.com/strommach/basalt.nvim ~/.config/nvim
+nvim
+```
+
+Core plugins install automatically on first launch from the pinned revisions in `basalt-lock.json`. Run `:checkhealth basalt` to verify your environment.

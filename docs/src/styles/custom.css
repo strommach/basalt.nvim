@@ -1,0 +1,49 @@
+/* Basalt volcanic palette mapped to Starlight custom properties.
+ * Matches lua/basalt/theme/palette.lua (obsidian surfaces, ash text, ember/mineral accents). */
+
+:root {
+	--sl-color-accent-low: #3a261a;
+	--sl-color-accent: #d99162;
+	--sl-color-accent-high: #f2c9ad;
+
+	--sl-color-white: #e6e4de;
+	--sl-color-gray-1: #c5c3bc;
+	--sl-color-gray-2: #a7a9b0;
+	--sl-color-gray-3: #8c909c;
+	--sl-color-gray-4: #5d6370;
+	--sl-color-gray-5: #282c34;
+	--sl-color-gray-6: #1e2127;
+	--sl-color-black: #17191d;
+
+	--sl-color-bg-nav: #121316;
+	--sl-color-bg-sidebar: #121316;
+	--sl-color-hairline: #282c34;
+	--sl-color-hairline-light: #282c34;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #f7e4d6;
+	--sl-color-accent: #b86634;
+	--sl-color-accent-high: #5e3015;
+
+	--sl-color-white: #17191d;
+	--sl-color-gray-1: #282c34;
+	--sl-color-gray-2: #363b47;
+	--sl-color-gray-3: #5d6370;
+	--sl-color-gray-4: #8c909c;
+	--sl-color-gray-5: #d8dadf;
+	--sl-color-gray-6: #eceef1;
+	--sl-color-gray-7: #f5f6f8;
+	--sl-color-black: #ffffff;
+}
+
+/* Color swatch utility used in the Basalt Colorscheme reference page */
+.basalt-swatch {
+	display: inline-block;
+	width: 0.9em;
+	height: 0.9em;
+	border-radius: 3px;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	vertical-align: -0.15em;
+	margin-right: 0.4em;
+}
