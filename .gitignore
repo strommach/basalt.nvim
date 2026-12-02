@@ -1,0 +1,9 @@
+# User overrides & local plugin lockfile (see basalt-lock.json for core pins)
+lua/user/
+nvim-pack-lock.json
+
+# OS / editor artifacts
+.DS_Store
+*.swp
+*.swo
+/bench/*.log
